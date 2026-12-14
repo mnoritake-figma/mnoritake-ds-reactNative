@@ -1,0 +1,23 @@
+{
+  "name": "mnoritake-ds-react-native",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React Native implementation and Code Connect templates for PULSE / mnoritake DS",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "codeconnect:parse": "node -e \"require('fs').mkdirSync('.code-connect',{recursive:true})\" && figma connect parse --outFile .code-connect/parsed.json --exit-on-unreadable-files",
+    "codeconnect:publish": "figma connect publish --exit-on-unreadable-files"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.74"
+  },
+  "devDependencies": {
+    "@figma/code-connect": "1.4.9",
+    "@types/react": "^18.2.15",
+    "react": "^18.2.0",
+    "react-native": "^0.76.0",
+    "typescript": "^5.4.0"
+  }
+}
