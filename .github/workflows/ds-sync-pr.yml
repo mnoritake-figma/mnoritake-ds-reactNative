@@ -1,6 +1,7 @@
 name: ds-sync PR check (React Native)
 
 # テンプレートや部品を触る PR で、Figma のスナップショットと突き合わせる。
+# テンプレートとコンポーネントの props（名前と値）の食い違いも見る。
 # 照合役（mnoritake-ds-react の sync/）からチェッカーと main 時点の照合結果を取ってきて、
 # 不一致が増えたときだけ落とす（ラチェット）。トークン不要。
 
@@ -29,4 +30,5 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --prefix .ds-sync-hub/sync
+      - run: npm ci --ignore-scripts --no-audit --no-fund # コード側の型（props と値）を読むため
       - run: node .ds-sync-hub/sync/ds-sync.mjs pr-check --platform react-native --dir .
