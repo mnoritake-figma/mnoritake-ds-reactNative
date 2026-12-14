@@ -7,7 +7,7 @@ const instance = figma.selectedInstance;
 const rp = figma.helpers.react.renderProp;
 
 const label = instance.getString("Label");
-const scheme = instance.getEnum("Scheme", { Brand: "brand", Neutral: "neutral", Positive: "positive", Danger: "danger", Warning: "warning" });
+const scheme = instance.getEnum("Scheme", { Brand: "brand", Neutral: "neutral", Positive: "positive", Danger: "danger" });
 const variant = instance.getEnum("Variant", { Primary: "primary", Secondary: "secondary" });
 const onRemove = instance.getBoolean("Removable", { true: figma.helpers.react.function("() => {}"), false: undefined });
 
