@@ -7,7 +7,7 @@ export type TagVariant = "primary" | "secondary";
 
 export type TagProps = {
   children: ReactNode;
-  scheme?: TagScheme;
+  tone?: TagScheme;
   variant?: TagVariant;
   onRemove?: () => void;
 };
@@ -27,7 +27,7 @@ const soft: Record<TagScheme, string> = {
   warning: color.warningSoft,
 };
 
-export function Tag({ children, scheme = "brand", variant = "primary", onRemove }: TagProps) {
+export function Tag({ children, tone: scheme = "brand", variant = "primary", onRemove }: TagProps) {
   const filled = variant === "primary";
   const textColor = filled ? color.onBrand : strong[scheme];
   return (
