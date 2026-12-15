@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { color, font, radius, space } from "../tokens";
 
-export type TagScheme = "brand" | "neutral" | "positive" | "danger" | "warning";
+import type { TagScheme } from "../tag-scheme";
+export type { TagScheme };
 export type TagVariant = "primary" | "secondary";
 
 export type TagProps = {
