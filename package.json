@@ -7,7 +7,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "codeconnect:parse": "node -e \"require('fs').mkdirSync('.code-connect',{recursive:true})\" && figma connect parse --outFile .code-connect/parsed.json --exit-on-unreadable-files",
-    "codeconnect:publish": "figma connect publish --exit-on-unreadable-files"
+    "codeconnect:publish": "figma connect publish --exit-on-unreadable-files",
+    "codeconnect:validate": "npm run codeconnect:parse && node scripts/parse-check.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
