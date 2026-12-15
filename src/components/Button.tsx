@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { color, font, radius, space } from "../tokens";
 
-export type ButtonVariant = "primary" | "neutral" | "subtle";
-export type ButtonSize = "medium" | "small";
+import type { ButtonSize, ButtonVariant } from "./buttonTypes";
+
+export type { ButtonSize, ButtonVariant };
 
 export type ButtonProps = {
   children: ReactNode;

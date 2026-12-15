@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { color, font, radius, space } from "../tokens";
 
-export type TagScheme = "brand" | "neutral" | "positive" | "danger" | "warning";
+import type { TagScheme } from "./tagSchemes";
+
+export type { TagScheme };
 export type TagVariant = "primary" | "secondary";
 
 export type TagProps = {
@@ -17,14 +19,12 @@ const strong: Record<TagScheme, string> = {
   neutral: color.onNeutral,
   positive: color.positive,
   danger: color.danger,
-  warning: color.warning,
 };
 const soft: Record<TagScheme, string> = {
   brand: color.brandSoft,
   neutral: color.neutral,
   positive: color.positiveSoft,
   danger: color.dangerSoft,
-  warning: color.warningSoft,
 };
 
 export function Tag({ children, scheme = "brand", variant = "primary", onRemove }: TagProps) {
