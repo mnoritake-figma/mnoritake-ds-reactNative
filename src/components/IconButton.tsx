@@ -6,7 +6,7 @@ import type { ButtonSize, ButtonVariant } from "./Button";
 export type IconButtonProps = {
   children: ReactNode;
   accessibilityLabel: string;
-  variant?: ButtonVariant;
+  variant?: Exclude<ButtonVariant, "subtle">;
   size?: ButtonSize;
   isDisabled?: boolean;
   onPress?: () => void;

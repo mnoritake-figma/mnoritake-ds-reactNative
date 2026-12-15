@@ -7,7 +7,7 @@ export type ButtonSize = "medium" | "small";
 
 export type ButtonProps = {
   children: ReactNode;
-  variant?: ButtonVariant;
+  kind?: ButtonVariant;
   size?: ButtonSize;
   isDisabled?: boolean;
   iconStart?: ReactNode;
@@ -28,7 +28,7 @@ const foreground: Record<ButtonVariant, string> = {
 
 export function Button({
   children,
-  variant = "primary",
+  kind = "primary",
   size = "medium",
   isDisabled = false,
   iconStart,
@@ -44,13 +44,13 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         size === "small" ? styles.small : styles.medium,
-        { backgroundColor: isDisabled ? color.neutral : background[variant] },
-        variant === "subtle" && styles.subtle,
+        { backgroundColor: isDisabled ? color.neutral : background[kind] },
+        kind === "subtle" && styles.subtle,
         pressed && styles.pressed,
       ]}
     >
       {iconStart ? <View>{iconStart}</View> : null}
-      <Text style={[styles.label, { color: isDisabled ? color.disabled : foreground[variant] }]}>
+      <Text style={[styles.label, { color: isDisabled ? color.disabled : foreground[kind] }]}>
         {children}
       </Text>
       {iconEnd ? <View>{iconEnd}</View> : null}

@@ -7,7 +7,7 @@ const instance = figma.selectedInstance;
 const rp = figma.helpers.react.renderProp;
 
 const label = instance.getBoolean("Has Label", { true: instance.getString("Label"), false: undefined });
-const description = instance.getBoolean("Has Description", { true: instance.getString("Description"), false: undefined });
+const description = undefined;
 const defaultSelected = instance.getEnum("Value Type", { Unchecked: false, Checked: true });
 const isDisabled = instance.getEnum("State", { Disabled: true, Default: false });
 
