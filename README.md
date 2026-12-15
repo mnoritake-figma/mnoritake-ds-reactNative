@@ -15,7 +15,7 @@
 ```bash
 npm ci
 npm run typecheck
-npm run codeconnect:parse                         # トークン不要
+npm run codeconnect:validate                      # parse と、ds-sync の parse-check（横に mnoritake-ds-react を clone しておく）。トークン不要
 FIGMA_ACCESS_TOKEN=... npm run codeconnect:publish
 ```
 

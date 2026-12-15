@@ -21,9 +21,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # 照合役と同時に変える PR は、React リポジトリに同じ名前のブランチを出す。あればそちらを使う
+      - name: 照合役の対になるブランチを探す
+        id: hub
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          ref=main
+          if [ -n "$BRANCH" ] && git ls-remote --exit-code --heads https://github.com/mnoritake-figma/mnoritake-ds-react "$BRANCH" >/dev/null 2>&1; then
+            ref="$BRANCH"
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: mnoritake-figma/mnoritake-ds-react
+          ref: ${{ steps.hub.outputs.ref }}
           path: .ds-sync-hub
           sparse-checkout: sync
       - uses: actions/setup-node@v4
