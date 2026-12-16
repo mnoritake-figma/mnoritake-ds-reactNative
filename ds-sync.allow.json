@@ -2,5 +2,9 @@
   "$comment": "Figma のプロパティのうち、意図してテンプレートに出さないもの。部品名ごとに「プロパティ名: 理由」を書く。ds-sync はここにある差分を「許容」として扱い、起票しない。",
   "Tag": {
     "State": "Hover は React Native では実行時の押下状態で表すため、props にしない"
+  },
+  "Switch Field": {
+    "Has Error": "エラー表示の有無。React Native の SwitchField（src/components/SwitchField.tsx）にはエラー表示の props（errorMessage など）が無い。コードに足すまで許容する",
+    "Error": "エラー表示の文言。React Native の SwitchField（src/components/SwitchField.tsx）にはエラー表示の props（errorMessage など）が無い。コードに足すまで許容する"
   }
 }
