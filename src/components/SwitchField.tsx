@@ -3,7 +3,7 @@ import { StyleSheet, Switch, Text, View } from "react-native";
 import { color, font, space } from "../tokens";
 
 export type SwitchFieldProps = {
-  label?: string;
+  label: string;
   description?: string;
   defaultSelected?: boolean;
   isDisabled?: boolean;
