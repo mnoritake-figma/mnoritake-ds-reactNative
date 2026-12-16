@@ -38,7 +38,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm ci --prefix .ds-sync-hub/sync
+      - run: npm ci --prefix .ds-sync-hub/sync --ignore-scripts --no-audit --no-fund
       - run: npm run typecheck && npm run codeconnect:validate
         env:
           DS_SYNC_DIR: .ds-sync-hub/sync

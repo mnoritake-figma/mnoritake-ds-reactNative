@@ -41,6 +41,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci --prefix .ds-sync-hub/sync
+      - run: npm ci --prefix .ds-sync-hub/sync --ignore-scripts --no-audit --no-fund
       - run: npm ci --ignore-scripts --no-audit --no-fund # コード側の型（props と値）を読むため
-      - run: node .ds-sync-hub/sync/ds-sync.mjs pr-check --platform react-native --dir .
+      - run: node .ds-sync-hub/sync/ds-sync.mjs pr-check --platform react-native --dir . --baseline-repo .ds-sync-hub --baseline-ref origin/main
