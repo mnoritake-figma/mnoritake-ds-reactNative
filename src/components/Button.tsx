@@ -7,7 +7,7 @@ export type ButtonSize = "medium" | "small";
 
 export type ButtonProps = {
   children: ReactNode;
-  variant?: ButtonVariant;
+  variant: ButtonVariant;
   size?: ButtonSize;
   isDisabled?: boolean;
   iconStart?: ReactNode;
