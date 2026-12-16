@@ -7,7 +7,7 @@ export type ButtonSize = "medium" | "small";
 
 export type ButtonProps = {
   children: ReactNode;
-  variant?: ButtonVariant;
+  variant: ButtonVariant;
   size?: ButtonSize;
   isDisabled?: boolean;
   iconStart?: ReactNode;
@@ -28,7 +28,7 @@ const foreground: Record<ButtonVariant, string> = {
 
 export function Button({
   children,
-  variant = "primary",
+  variant,
   size = "medium",
   isDisabled = false,
   iconStart,
