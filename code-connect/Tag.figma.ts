@@ -17,7 +17,6 @@ export default {
   example: figma.code`<Tag
       ${rp("scheme", scheme)}
       ${rp("variant", variant)}
-      ${rp("onRemove", onRemove)}
     >
       ${label}
     </Tag>`,
